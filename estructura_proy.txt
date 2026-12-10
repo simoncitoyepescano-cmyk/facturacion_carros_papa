@@ -1,0 +1,38 @@
+
+MI_NUEVO_PROYECTO/
+│
+├── app.py
+├── SecretConfig.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── src/
+│   │
+│   ├── model/
+│   │   └── logica_proyecto.py
+│   │
+│   ├── controller/
+│   │   └── proyecto_controller.py
+│   │
+│   └── view/
+│       └── web/
+│           └── estructura_app_web.py
+│
+├── templates/
+│   ├── index.html
+│   ├── registrar.html
+│   ├── buscar.html
+│   └── ...
+│
+├── static/
+│   ├── css/
+│   │   └── estilos.css
+│   │
+│   ├── js/
+│   │   └── funciones.js
+│   │
+│   └── img/
+│
+└── test/
+    └── test_proyecto.py
