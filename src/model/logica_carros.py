@@ -1,4 +1,5 @@
 from datetime import date
+from dateutil.relativedelta import relativedelta
 
 #------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -10,9 +11,9 @@ class Carro:
 
 #------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-class Papeles_Particular:
-    """Clase que representa los papeles asociados a el carro particular."""
-    def __init__(self, carro:Carro, vencimiento_soat:date, vencimiento_tecnomecanica:date, cambio_aceite:float, vencimiento_extintor:date, botiquin:bool):
+class Papeles:
+    """Clase que engloba furgones y particulares"""
+    def __init__(self, carro: Carro, vencimiento_soat: date,vencimiento_tecnomecanica: date,cambio_aceite: float,vencimiento_extintor: date, botiquin: bool):
         self.carro = carro
         self.vencimiento_soat = vencimiento_soat
         self.vencimiento_tecnomecanica = vencimiento_tecnomecanica
@@ -20,43 +21,23 @@ class Papeles_Particular:
         self.vencimiento_extintor = vencimiento_extintor
         self.botiquin = botiquin
 
-    def consultar_vigencia_soat(self):
-        if self.vencimiento_soat < date.today():
-            return "Soat Vencido"
-        return "Soat Vigente"
+    #TIEMPO RESTANTE A VENCER
+    def tiempo_vencimiento_soat(self):
+        diferencia = self.vencimiento_soat - date.today()
+        tiempo = relativedelta(self.vencimiento_soat, date.today())
+        return (f"Tiempo restante para vencer el SOAT:\n Años: {tiempo.years}\n Meses: {tiempo.months}\n Días: {tiempo.days}\n Días totales: {diferencia.days}")
 
-    def consultar_vigencia_tecnomecanica(self):
-        if self.vencimiento_tecnomecanica < date.today():
-            return "Tecnomecanica Vencida"
-        return "Tecnomecanica Vigente"
-
-    def consultar_prox_cambio_aceite(self):
-        return f"El proximo cambio de aceite del {self.carro.placa} es en {self.cambio_aceite}km"
-
-    def consultar_vencimiento_extintor(self):
-        if self.vencimiento_extintor < date.today():
-            return "Extintor Vencido"
-        return "Extintor Vigente"
-
-    def consultar_botiquin(self):
-        if self.botiquin:
-            return "Botiquin: ✔️"
-        return "Botiquin: ❌"
+    def tiempo_vencimiento_tecnomecanica(self):
+        diferencia = self.vencimiento_tecnomecanica - date.today()
+        tiempo = relativedelta(self.vencimiento_tecnomecanica, date.today())
+        return (f"Tiempo restante para vencer la TECNOMECANICA:\n Años: {tiempo.years}\n Meses: {tiempo.months}\n Días: {tiempo.days}\n Días totales: {diferencia.days}")
     
-#------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-class Papeles_Furgones:
-    """Clase que representa los papeles asociados a un furgon."""
-    def __init__(self, carro:Carro, vencimiento_soat:date, vencimiento_tecnomecanica:date, vencimiento_certificado_tte_alimentos:date, fumigacion:date, cambio_aceite:float, vencimiento_extintor:date, botiquin:bool):
-        self.carro = carro
-        self.vencimiento_soat = vencimiento_soat
-        self.vencimiento_tecnomecanica = vencimiento_tecnomecanica
-        self.vencimiento_certificado_tte_alimentos = vencimiento_certificado_tte_alimentos
-        self.fumigacion = fumigacion
-        self.cambio_aceite = cambio_aceite
-        self.vencimiento_extintor = vencimiento_extintor
-        self.botiquin = botiquin
-
+    def tiempo_vencimiento_extintor(self):
+        diferencia = self.vencimiento_extintor - date.today()
+        tiempo = relativedelta(self.vencimiento_extintor, date.today())
+        return (f"Tiempo restante para vencer el EXTINTOR:\n Años: {tiempo.years}\n Meses: {tiempo.months}\n Días: {tiempo.days}\n Días totales: {diferencia.days}")
+    
+    #VIGENCIAS
     def consultar_vigencia_soat(self):
         if self.vencimiento_soat < date.today():
             return "Soat Vencido"
@@ -66,16 +47,6 @@ class Papeles_Furgones:
         if self.vencimiento_tecnomecanica < date.today():
             return "Tecnomecanica Vencida"
         return "Tecnomecanica Vigente"
-
-    def consultar_vigencia_certiciado_tte(self):
-        if self.vencimiento_certificado_tte_alimentos < date.today():
-            return "Certificado de transporte de alimentos Vencido"
-        return "Certificado de transporte de alimentos Vigente"
-
-    def consultar_fecha_fumigacion(self):
-        if self.fumigacion < date.today():
-            return "Fumigación Vencida"
-        return "Fumigación Vigente"
         
     def consultar_prox_cambio_aceite(self):
             return f"El proximo cambio de aceite del {self.carro.placa} es en {self.cambio_aceite}km"
@@ -89,6 +60,44 @@ class Papeles_Furgones:
         if self.botiquin:
             return "Botiquin: ✔️"
         return "Botiquin: ❌"
+
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class Papeles_Particular(Papeles):
+    """Clase que representa los papeles asociados a el carro particular."""
+    pass
+
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class Papeles_Furgones(Papeles):
+    """Clase que representa los papeles asociados a un furgon."""
+    def __init__(self, carro:Carro, vencimiento_soat:date, vencimiento_tecnomecanica:date, vencimiento_certificado_tte_alimentos:date, fumigacion:date, cambio_aceite:float, vencimiento_extintor:date, botiquin:bool):
+        super().__init__(carro,vencimiento_soat,vencimiento_tecnomecanica,cambio_aceite,vencimiento_extintor,botiquin)
+
+        self.vencimiento_certificado_tte_alimentos = vencimiento_certificado_tte_alimentos
+        self.fumigacion = fumigacion
+
+    #TIEMPO RESTANTE A VENCER
+    def tiempo_vencimiento_certificado_tte_alimentos(self):
+        diferencia = self.vencimiento_certificado_tte_alimentos - date.today()
+        tiempo = relativedelta(self.vencimiento_certificado_tte_alimentos, date.today())
+        return (f"Tiempo restante para vencer el CERTIFICADO DE ALIMENTOS:\n Años: {tiempo.years}\n Meses: {tiempo.months}\n Días: {tiempo.days}\n Días totales: {diferencia.days}")
+
+    def tiempo_fumigacion(self):
+        diferencia = self.fumigacion - date.today()
+        tiempo = relativedelta(self.fumigacion, date.today())
+        return (f"Tiempo restante para vencer la FUMIGACION:\n Años: {tiempo.years}\n Meses: {tiempo.months}\n Días: {tiempo.days}\n Días totales: {diferencia.days}")
+    
+    #VIGENCIAS
+    def consultar_vigencia_certificado_tte(self):
+        if self.vencimiento_certificado_tte_alimentos < date.today():
+            return "Certificado de transporte de alimentos Vencido"
+        return "Certificado de transporte de alimentos Vigente"
+
+    def consultar_fecha_fumigacion(self):
+        if self.fumigacion < date.today():
+            return "Fumigación Pendiente"
+        return "Fumigación Programada"
 
 #------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
