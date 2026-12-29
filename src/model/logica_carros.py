@@ -39,12 +39,12 @@ class Papeles:
     
     #VIGENCIAS
     def consultar_vigencia_soat(self):
-        if self.vencimiento_soat < date.today():
+        if self.vencimiento_soat <= date.today():
             return "Soat Vencido"
         return "Soat Vigente"
 
     def consultar_vigencia_tecnomecanica(self):
-        if self.vencimiento_tecnomecanica < date.today():
+        if self.vencimiento_tecnomecanica <= date.today():
             return "Tecnomecanica Vencida"
         return "Tecnomecanica Vigente"
         
@@ -52,7 +52,7 @@ class Papeles:
             return f"El proximo cambio de aceite del {self.carro.placa} es en {self.cambio_aceite}km"
 
     def consultar_vencimiento_extintor(self):
-        if self.vencimiento_extintor < date.today():
+        if self.vencimiento_extintor <= date.today():
             return "Extintor Vencido"
         return "Extintor Vigente"
 
@@ -90,12 +90,12 @@ class Papeles_Furgones(Papeles):
     
     #VIGENCIAS
     def consultar_vigencia_certificado_tte(self):
-        if self.vencimiento_certificado_tte_alimentos < date.today():
+        if self.vencimiento_certificado_tte_alimentos <= date.today():
             return "Certificado de transporte de alimentos Vencido"
         return "Certificado de transporte de alimentos Vigente"
 
     def consultar_fecha_fumigacion(self):
-        if self.fumigacion < date.today():
+        if self.fumigacion <= date.today():
             return "Fumigación Pendiente"
         return "Fumigación Programada"
 
