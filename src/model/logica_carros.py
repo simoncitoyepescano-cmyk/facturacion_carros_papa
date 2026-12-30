@@ -51,6 +51,10 @@ class Papeles:
     def consultar_prox_cambio_aceite(self):
         return f"El proximo cambio de aceite del {self.carro.placa} es en {self.cambio_aceite}km"
 
+    def consultar_km_restantes(self,km_actual: int):
+        km_restantes = self.cambio_aceite - km_actual 
+        return f"Los km restantes para el cambio de aceite son: {km_restantes}"
+    
     def consultar_vencimiento_extintor(self):
         if self.vencimiento_extintor <= date.today():
             return "Extintor Vencido"
