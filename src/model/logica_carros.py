@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from dateutil.relativedelta import relativedelta
 
 #------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -137,3 +137,55 @@ class Danos_Reparaciones:
             return "Reparación reciente."
         else:
             return "Reparación de hace más de 30 días."
+
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class Viaje:
+    def __init__(self, carro:Carro, empresa:str, lugar_del_viaje:str):
+        self.carro = carro
+        self.empresa = empresa
+        self.lugar_del_viaje = lugar_del_viaje
+        self.fecha_viaje = date.today() + timedelta(days=1)
+
+    def consultar_viaje_por_carro(self, carro: Carro):
+        if self.carro.placa == carro.placa:
+            return (
+                f"Vehículo: {self.carro.placa}\n"
+                f"Empresa: {self.empresa}\n"
+                f"Lugar del viaje: {self.lugar_del_viaje}\n"
+                f"Fecha: {self.fecha_viaje}"
+            )
+        return "No hay viajes programados para este vehículo."
+
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class Programacion:
+    def __init__(self):
+        self.viajes: list[Viaje] = []
+    
+    def agregar_viaje(self, viaje: Viaje):
+        self.viajes.append(viaje)
+    
+    def consultar_viaje_por_fecha(self, fecha: date):
+        viajes_por_fecha_totales = []
+
+        for viaje in self.viajes:
+            if viaje.fecha_viaje == fecha:
+                viajes_por_fecha_totales.append(viaje)
+
+        if len(viajes_por_fecha_totales) == 0:
+            return "No hay viajes programados para esa fecha."
+
+        return viajes_por_fecha_totales
+
+    def consultar_viaje_por_carro(self, carro: Carro):
+        viajes_por_carro = []
+
+        for viaje in self.viajes:
+            if viaje.carro.placa == carro.placa:
+                viajes_por_carro.append(viaje)
+
+        if len(viajes_por_carro) == 0:
+            return "No hay viajes programados para ese vehículo."
+
+        return viajes_por_carro
